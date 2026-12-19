@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delete Your Account – Flow State</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+    line-height: 1.7;
+    color: #e0e0e0;
+    background: #0d1117;
+    min-height: 100vh;
+  }
+
+  a { color: #4ecdc4; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  header {
+    border-bottom: 1px solid #1e2a3a;
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #4ecdc4;
+    letter-spacing: -0.02em;
+  }
+
+  .back-link { font-size: 0.95rem; }
+
+  main {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 3rem 2rem 4rem;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .last-updated {
+    color: #8b949e;
+    font-size: 0.9rem;
+    margin-bottom: 2.5rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #4ecdc4;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid #1e2a3a;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #c9d1d9;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  .intro {
+    font-size: 1.05rem;
+    color: #c9d1d9;
+    margin-bottom: 2rem;
+    padding: 1.2rem 1.5rem;
+    background: #161b22;
+    border-left: 3px solid #4ecdc4;
+    border-radius: 0 8px 8px 0;
+  }
+
+  ol, ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  li { margin-bottom: 0.5rem; }
+
+  .steps {
+    background: #161b22;
+    border-radius: 10px;
+    padding: 1.5rem 1.8rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .steps ol { padding-left: 1.2rem; }
+  .steps li { margin-bottom: 0.7rem; }
+
+  .step-path {
+    display: inline-block;
+    background: #1e2a3a;
+    color: #4ecdc4;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.88rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  .data-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 1rem 0;
+  }
+
+  .data-list li {
+    padding: 0.6rem 1rem;
+    background: #161b22;
+    border-radius: 6px;
+    margin-bottom: 0.4rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .data-list li::before {
+    content: '✕';
+    position: absolute;
+    left: 0.8rem;
+    color: #f85149;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+
+  .warning-box {
+    background: rgba(248, 81, 73, 0.08);
+    border: 1px solid rgba(248, 81, 73, 0.3);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .warning-box strong {
+    color: #f85149;
+  }
+
+  .info-box {
+    background: rgba(78, 205, 196, 0.06);
+    border: 1px solid rgba(78, 205, 196, 0.2);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    margin: 1.5rem 0;
+  }
+
+  .info-box strong {
+    color: #4ecdc4;
+  }
+
+  .email-link {
+    font-weight: 600;
+    color: #4ecdc4;
+  }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin: 1rem 0;
+  }
+
+  .timeline-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0.8rem 1rem;
+    background: #161b22;
+    border-radius: 8px;
+  }
+
+  .timeline-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #1e2a3a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+
+  .timeline-text { flex: 1; }
+
+  footer {
+    border-top: 1px solid #1e2a3a;
+    text-align: center;
+    padding: 2rem;
+    color: #8b949e;
+    font-size: 0.85rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  footer a { color: #4ecdc4; }
+
+  @media (max-width: 600px) {
+    header { padding: 1rem 1.2rem; }
+    main { padding: 2rem 1.2rem 3rem; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Flow State</div>
+  <a href="https://lockedinstate.com" class="back-link">← Back to Home</a>
+</header>
+
+<main>
+  <h1>Delete Your Account</h1>
+  <p class="last-updated">Last updated: March 2026</p>
+
+  <div class="intro">
+    We respect your right to control your data. This page explains how to delete your Flow State account and what happens when you do.
+  </div>
+
+  <!-- ==================== HOW TO DELETE ==================== -->
+  <h2>How to Delete Your Account</h2>
+
+  <h3>Option 1: In the App</h3>
+  <div class="steps">
+    <ol>
+      <li>Open <strong>Flow State</strong> on your device</li>
+      <li>Go to <span class="step-path">Settings → Account → Delete Account</span></li>
+      <li>Confirm your identity when prompted</li>
+      <li>Tap <strong>Delete My Account</strong> to confirm</li>
+    </ol>
+  </div>
+
+  <h3>Option 2: Via Email</h3>
+  <p>
+    Send an email to
+    <a href="mailto:githukueliud@gmail.com" class="email-link">githukueliud@gmail.com</a>
+    with the subject line <strong>"Account Deletion Request"</strong>.
+    Include the email address associated with your Flow State account. We will process your request and confirm deletion within 5 business days.
+  </p>
+
+  <!-- ==================== WHAT GETS DELETED ==================== -->
+  <h2>What Data Gets Deleted</h2>
+  <p>When you delete your account, the following data is permanently removed:</p>
+
+  <ul class="data-list">
+    <li>Account information (email, username, display name, avatar)</li>
+    <li>Focus session history and statistics</li>
+    <li>Tasks and projects</li>
+    <li>Goals and progress data</li>
+    <li>Group memberships</li>
+    <li>Achievement and badge data</li>
+    <li>All other associated personal data</li>
+  </ul>
+
+  <!-- ==================== WHAT HAPPENS AFTER ==================== -->
+  <h2>What Happens After Deletion</h2>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-icon">1</div>
+      <div class="timeline-text">
+        <strong>Account is permanently deleted.</strong> You will be signed out immediately and will no longer be able to log in.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-icon">2</div>
+      <div class="timeline-text">
+        <strong>Data is removed from our servers within 30 days.</strong> Some data may persist in encrypted backups for a short period before being purged.
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-icon">3</div>
+      <div class="timeline-text">
+        <strong>Data cannot be recovered.</strong> Once deletion is complete, there is no way to restore your account or any associated data.
+      </div>
+    </div>
+  </div>
+
+  <div class="warning-box">
+    <strong>⚠ Active Subscriptions:</strong> Deleting your account does <em>not</em> automatically cancel your subscription. To avoid future charges, cancel your subscription through
+    <a href="https://play.google.com/store/account/subscriptions">Google Play → Subscriptions</a>
+    before or after deleting your account.
+  </div>
+
+  <!-- ==================== DATA RETENTION ==================== -->
+  <h2>Data Retention</h2>
+  <p>After your account is deleted, we may retain the following:</p>
+
+  <div class="info-box">
+    <p>
+      <strong>Anonymized analytics data</strong> — aggregated, non-identifiable usage data (e.g., feature popularity, session duration averages) may be retained to improve our service. This data cannot be linked back to you.
+    </p>
+    <p style="margin-bottom:0;">
+      <strong>Legally required data</strong> — if we are required by law to retain certain records (e.g., transaction history for tax purposes), that data will be kept for the legally mandated period and then deleted.
+    </p>
+  </div>
+
+  <!-- ==================== CONTACT ==================== -->
+  <h2>Questions?</h2>
+  <p>
+    If you have any questions about account deletion or your data, contact us at
+    <a href="mailto:githukueliud@gmail.com" class="email-link">githukueliud@gmail.com</a>.
+  </p>
+</main>
+
+<footer>
+  <p>© 2026 FlowState. All rights reserved.</p>
+  <p style="margin-top:0.4rem;">
+    <a href="https://lockedinstate.com">Home</a> ·
+    <a href="mailto:githukueliud@gmail.com">Contact</a>
+  </p>
+</footer>
+
+</body>
+</html>

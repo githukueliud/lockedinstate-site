@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support – Flow State</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #050B08;
+            color: #D1D5DB;
+            line-height: 1.7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        a { color: #2BEE79; text-decoration: none; transition: color 0.2s; }
+        a:hover { color: #86EFAC; }
+
+        /* Header */
+        header {
+            background: #121E18;
+            border-bottom: 1px solid #1E3A2B;
+            padding: 20px 0;
+        }
+
+        .header-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span { color: #2BEE79; }
+
+        .back-link {
+            font-size: 0.9em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .back-link svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* Main */
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+            flex: 1;
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #9CA3AF;
+            margin-bottom: 48px;
+        }
+
+        /* Contact Card */
+        .contact-card {
+            background: #121E18;
+            border: 1px solid #1E3A2B;
+            border-radius: 16px;
+            padding: 36px;
+            margin-bottom: 48px;
+        }
+
+        .contact-card h2 {
+            font-size: 1.4em;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .contact-card p {
+            color: #9CA3AF;
+            margin-bottom: 20px;
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(43, 238, 121, 0.1);
+            border: 1px solid rgba(43, 238, 121, 0.25);
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 1.05em;
+            font-weight: 600;
+            color: #2BEE79;
+            transition: background 0.2s, border-color 0.2s;
+        }
+
+        .email-link:hover {
+            background: rgba(43, 238, 121, 0.18);
+            border-color: rgba(43, 238, 121, 0.4);
+            color: #2BEE79;
+        }
+
+        .email-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .response-note {
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #6B7280;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .response-note svg {
+            width: 16px;
+            height: 16px;
+            fill: #059669;
+            flex-shrink: 0;
+        }
+
+        /* FAQ */
+        .faq-section h2 {
+            font-size: 1.5em;
+            color: #FFFFFF;
+            margin-bottom: 24px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .faq-item {
+            background: #121E18;
+            border: 1px solid #1E3A2B;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .faq-item:hover {
+            border-color: #2A4D3A;
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1em;
+            font-weight: 600;
+            text-align: left;
+            padding: 20px 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-family: inherit;
+            line-height: 1.4;
+        }
+
+        .faq-question:hover { color: #2BEE79; }
+
+        .faq-chevron {
+            width: 20px;
+            height: 20px;
+            fill: #6B7280;
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer-inner {
+            padding: 0 24px 20px;
+            color: #9CA3AF;
+            font-size: 0.95em;
+            line-height: 1.7;
+        }
+
+        .faq-answer-inner a {
+            font-weight: 500;
+        }
+
+        /* Footer */
+        footer {
+            background: #121E18;
+            border-top: 1px solid #1E3A2B;
+            padding: 32px 0;
+        }
+
+        .footer-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            font-size: 0.85em;
+            color: #6B7280;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            font-size: 0.85em;
+            color: #9CA3AF;
+        }
+
+        .footer-links a:hover { color: #2BEE79; }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.7em; }
+            .contact-card { padding: 24px; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">Flow<span>State</span></div>
+            <a href="/" class="back-link">
+                <svg viewBox="0 0 20 20"><path d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"/></svg>
+                Home
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <h1>Support</h1>
+        <p class="subtitle">Need help with Flow State? We're here for you.</p>
+
+        <!-- Contact Card -->
+        <div class="contact-card">
+            <h2>Contact Us</h2>
+            <p>Have a question, found a bug, or want to share feedback? Reach out and we'll get back to you.</p>
+            <a href="mailto:githukueliud@gmail.com" class="email-link">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                githukueliud@gmail.com
+            </a>
+            <div class="response-note">
+                <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                We typically respond within 24–48 hours on business days.
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <div class="faq-section">
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I start a focus session?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Tap the <strong>Focus</strong> button on the home screen. Choose your session duration, select a task to work on (optional), and tap <strong>Start Session</strong>. You can also customize session types, enable ambient sounds, and set break intervals from the focus settings.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I create a task?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Go to the <strong>Tasks</strong> tab and tap the <strong>+</strong> button. Enter a title, set a priority level, assign it to a project if needed, and tap <strong>Create</strong>. Tasks can also be linked to focus sessions so your work time is tracked automatically.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I join a focus group?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Navigate to the <strong>Groups</strong> tab and browse public groups or search by name. Tap a group to view its details, then tap <strong>Join Group</strong>. You can also create your own group and invite friends using a share link or group code.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I change my profile?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Tap your profile icon in the top corner of the home screen, or go to <strong>Settings → Profile</strong>. From there you can update your display name, profile photo, bio, and other account details.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I delete my account?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            You can request account deletion from <strong>Settings → Account → Delete Account</strong> within the app. For full instructions and details about what data is removed, visit our <a href="account-deletion.html">Account Deletion</a> page. Account deletion is permanent and cannot be undone.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        How do I cancel my subscription?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Subscriptions are managed through the Google Play Store. Open the Play Store, tap your profile icon, go to <strong>Payments &amp; subscriptions → Subscriptions</strong>, select Flow State, and tap <strong>Cancel subscription</strong>. You'll retain access to premium features until the end of your current billing period.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Is my data synced across devices?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Yes. When you're signed in, your tasks, projects, goals, sessions, and progress are synced to the cloud automatically. Simply log in with the same account on another device to access all your data.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" onclick="toggleFaq(this)">
+                        Can I use the app offline?
+                        <svg class="faq-chevron" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                    </button>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            Absolutely. Flow State is built offline-first. You can start focus sessions, manage tasks, and track progress without an internet connection. Your changes will sync automatically once you're back online.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-copy">&copy; 2025 FlowState. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+                <a href="mailto:githukueliud@gmail.com">Contact</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleFaq(button) {
+            const item = button.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+    </script>
+</body>
+</html>
