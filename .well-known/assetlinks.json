@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.flowstateapp",
+      "sha256_cert_fingerprints": [
+        "0D:44:D0:4E:4F:2F:3D:47:7E:B0:1C:B1:28:2C:0C:2D:95:10:35:85:45:19:DC:06:26:2E:EF:C0:82:E5:E8:1B"
+      ]
+    }
+  }
+]
